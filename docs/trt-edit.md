@@ -1,0 +1,7 @@
+covers: `src/trt-edit.c`
+
+# trt-edit
+A plain text editor, linked with `libtrtos_gfx` only: it draws its own window (the toolkit has no text input or scrolling) and sends the rows that changed since the last frame, found by hashing each row. Toolbar NEW, OPEN, SAVE, `^` / `V` (a page up or down) and the file's path, a text field (click it and type; Enter, Tab or Down go back to the text). OPEN reads the file at the path (up to 64 KiB, no zero bytes), SAVE writes it, creating the file; a missing file or folder is reported. The status line shows line, column, size and `modified`, or a message until the next key. Click puts the cursor there; arrows move it (Up and Down keep the column); Enter keeps the line's indentation; Tab inserts a tab, shown as up to 4 columns; long lines scroll sideways. Text is bytes: UTF-8 stays whole (one Left, Right, Backspace or Delete per character) but only ASCII is drawn, the rest as `?`. NEW, OPEN and a close event throw away unsaved changes only the second time they are asked. It takes the WM's unit, a smaller one when the toolbar or 30 columns would not fit. WM key events carry no modifiers, so there are no Ctrl shortcuts; no Home, End, undo, selection or clipboard.
+
+## Tests
+`test_edit.mjs` in `trtos-image` runs `/bin/trt-edit` on its `wm_host.mjs` test host: typing, auto-indent, cursor keys, the path field, save and open (with the unsaved-changes questions, a missing file, a file with a zero byte, a folder), clicking, scrolling and page buttons, tabs, UTF-8, a smaller window and closing.
